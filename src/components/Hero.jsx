@@ -1,76 +1,72 @@
+const WA_NUMBER = '919341784664';
+
+const stats = [
+  { value: '500+',     label: 'Retailers Served' },
+  { value: '2',        label: 'Premium Brands' },
+  { value: 'Same Day', label: 'Dispatch' },
+  { value: '15+ Yrs',  label: 'Experience' },
+];
+
 export default function Hero({ onCatalogue, onOrder }) {
-  const stats = [
-    { label: 'Retailers Served', value: '500+' },
-    { label: 'Product Categories', value: '8+' },
-    { label: 'Same Day Dispatch', value: '✓' },
-    { label: 'Years Experience', value: '15+' },
-  ];
-
   return (
-    <div className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-primary">
-      {/* Diagonal pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `repeating-linear-gradient(
-            45deg,
-            transparent,
-            transparent 20px,
-            rgba(255,255,255,0.3) 20px,
-            rgba(255,255,255,0.3) 22px
-          )`,
-        }}
-      />
+    <section className="relative bg-gradient-to-br from-[#1e3a5f] to-[#0f2744] pt-2xl pb-xl overflow-hidden">
+      <div className="absolute inset-0 hero-pattern opacity-50 pointer-events-none" />
+      <div className="absolute inset-0 diagonal-lines pointer-events-none" />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-32 text-center">
-        <div className="fade-in-up">
-          <span className="inline-block bg-accent/20 text-orange-300 text-sm font-medium px-4 py-1.5 rounded-full mb-6 border border-orange-400/30">
-            Trusted by 500+ retailers across the region
-          </span>
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
-            Your Trusted<br />
-            <span className="text-accent">Wholesale Distributor</span>
+      <div className="max-w-7xl mx-auto px-margin relative z-10 grid lg:grid-cols-2 gap-xl items-center">
+        {/* Left: Text */}
+        <div>
+          <h1 className="font-headline-xl text-headline-xl text-white mb-md leading-tight">
+            Mumbai's Trusted <br />
+            <span className="text-primary-fixed-dim">Wholesale Distributor</span>
           </h1>
-          <p className="text-blue-200 text-lg sm:text-xl max-w-2xl mx-auto mb-10">
-            Quality products. Reliable supply. Fast delivery across the region.
+          <p className="font-body-lg text-body-lg text-surface-variant/80 mb-xl max-w-lg">
+            Reliable supply chain solutions for Parle and Bikaji products. We bridge the gap between premium brands and local retailers with unmatched efficiency.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-wrap gap-md">
             <button
               onClick={onCatalogue}
-              className="bg-accent hover:bg-orange-600 text-white font-semibold px-8 py-4 rounded-xl text-lg transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
+              className="bg-secondary text-white px-xl py-md rounded-lg font-headline-sm flex items-center gap-2 hover:bg-[#b84e00] transition-all shadow-lg"
             >
-              Browse Catalogue
+              Browse Products
+              <span className="material-symbols-outlined">arrow_forward</span>
             </button>
             <button
               onClick={onOrder}
-              className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary font-semibold px-8 py-4 rounded-xl text-lg transition-all duration-200"
+              className="bg-transparent border border-surface-variant/30 text-white px-xl py-md rounded-lg font-headline-sm hover:bg-white/10 transition-all"
             >
               Place an Order
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Stats bar */}
-      <div className="absolute bottom-0 left-0 right-0">
-        <div className="bg-white/10 backdrop-blur-sm border-t border-white/20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-white/20">
-              {stats.map((s, i) => (
-                <div
-                  key={s.label}
-                  className="flex flex-col items-center py-5 px-2 float-anim"
-                  style={{ animationDelay: `${i * 0.2}s` }}
-                >
-                  <span className="font-heading font-bold text-2xl text-white">{s.value}</span>
-                  <span className="text-blue-200 text-xs sm:text-sm mt-1 text-center">{s.label}</span>
-                </div>
-              ))}
-            </div>
+        {/* Right: Warehouse image */}
+        <div className="relative hidden lg:block">
+          <div className="bg-white/5 backdrop-blur-sm p-sm rounded-xl border border-white/10 shadow-2xl overflow-hidden">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcqHGaWydM6dRoCtfCm4B-PNscPEbnrCPFZVv2zMEBNgauzof54o_KfJZ2OSW-cRyVgMu2DhS-L0dQ2IuZDIXKd11H14cpWK3lilhzDkrUZATrXBDdRC20ip3SA90CnJVb5P9HnSR2MZnQb_6EC-Nbq9Ej0MQUUI4WhFl7iyTVHnxA6xESnyypF06B0xHPAATQp-V1-6OwKKwWuTmTexFG8mcayvduFxEVKJV6AmzBgswdObVMl0AHgnaz6rBZQR_SL2d_cgbFtAQ"
+              alt="Wholesale Warehouse"
+              className="rounded-lg w-full object-cover aspect-video"
+            />
+          </div>
+          <div className="absolute -bottom-6 -right-6 bg-secondary p-lg rounded-xl shadow-xl text-white">
+            <span className="font-headline-lg block">99.9%</span>
+            <span className="font-label-md text-label-md opacity-80">Supply Accuracy</span>
           </div>
         </div>
       </div>
-    </div>
+
+      {/* Stats Bar */}
+      <div className="max-w-7xl mx-auto px-margin mt-2xl">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter bg-white/10 backdrop-blur-md rounded-xl p-lg border border-white/10">
+          {stats.map((s) => (
+            <div key={s.label} className="text-center">
+              <div className="text-white font-headline-md">{s.value}</div>
+              <div className="text-primary-fixed-dim font-label-md text-label-md">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
