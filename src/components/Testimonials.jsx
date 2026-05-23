@@ -1,6 +1,6 @@
 const testimonials = [
   {
-    quote: 'The consistency of supply from Piyush Agency is remarkable. I never have to worry about stockouts during peak festival seasons.',
+    quote: 'The consistency of supply from Mehta Traders is remarkable. I never have to worry about stockouts during peak festival seasons.',
     name: 'Sharma General Store',
     location: 'Areraj Market',
   },
@@ -10,7 +10,7 @@ const testimonials = [
     location: 'Main Road, Areraj',
   },
   {
-    quote: 'Switching to Piyush Agency for my Parle orders was the best decision. Professional, honest, and very helpful staff.',
+    quote: 'Switching to Mehta Traders for my Parle orders was the best decision. Professional, honest, and very helpful staff.',
     name: 'Prakash Provision Store',
     location: 'Local Colony',
   },

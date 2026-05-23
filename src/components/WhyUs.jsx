@@ -34,7 +34,7 @@ export default function WhyUs() {
     <section className="bg-surface-container-low py-2xl">
       <div className="max-w-7xl mx-auto px-margin">
         <div className="text-center mb-xl">
-          <h2 className="font-headline-lg text-headline-lg text-primary">Why Choose Piyush Agency?</h2>
+          <h2 className="font-headline-lg text-headline-lg text-primary">Why Choose Mehta Traders?</h2>
           <p className="text-on-surface-variant max-w-2xl mx-auto mt-sm">
             Built on a decade of trust and excellence in wholesale distribution.
           </p>
