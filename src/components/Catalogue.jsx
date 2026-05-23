@@ -84,8 +84,11 @@ export default function Catalogue({ cart, onAddToCart, onUpdateCartQty }) {
                   className="bg-white rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden flex flex-col transition-shadow duration-300 hover:shadow-lg"
                 >
                   {/* Image area */}
-                  <div className="relative bg-gray-50 aspect-square flex items-center justify-center p-xl">
-                    <span className="text-7xl select-none">{emoji}</span>
+                  <div className="relative bg-gray-50 aspect-square flex items-center justify-center p-xl overflow-hidden">
+                    {p.image_url
+                      ? <img src={p.image_url} alt={p.product_name} className="absolute inset-0 w-full h-full object-cover" />
+                      : <span className="text-7xl select-none">{emoji}</span>
+                    }
                     <div className="absolute top-md left-md flex flex-col gap-sm">
                       <span className="text-white px-md py-1 rounded-full text-[12px] font-bold" style={{ backgroundColor: brand.color }}>
                         {brand.label}
@@ -104,7 +107,12 @@ export default function Catalogue({ cart, onAddToCart, onUpdateCartQty }) {
 
                   {/* Card body */}
                   <div className="p-lg flex flex-col flex-1">
-                    <h5 className="font-headline-sm text-headline-sm text-primary">{p.product_name}</h5>
+                    <div className="flex items-start justify-between gap-2 mb-1">
+                      <h5 className="font-headline-sm text-headline-sm text-primary leading-snug">{p.product_name}</h5>
+                      {p.price && (
+                        <span className="text-secondary font-bold text-sm whitespace-nowrap">₹{Number(p.price).toLocaleString('en-IN')}</span>
+                      )}
+                    </div>
                     <p className="font-body-sm text-body-sm text-on-surface-variant mb-md">{p.category} · Per {p.unit}</p>
 
                     <div className="mt-auto">
